@@ -17,7 +17,17 @@ npm install
 npm run start:dev
 ```
 
-The API listens on `http://localhost:3000`.
+The API listens on `http://localhost:3000`. Copy `.env.example` and set the MongoDB values before starting. On boot, `ModuleManager` from `erdis-toolkit` connects with the same dev / Atlas rule as the other services, then runs migrations whose ids are not already in the `migrations` collection.
+
+| Variable | Local example | Purpose |
+| --- | --- | --- |
+| `NODE_ENV` | `dev` | `dev`, `development`, and `test` use a direct MongoDB URI. Any other value uses `mongodb+srv` |
+| `Mongo_Ip` | `127.0.0.1:27017` | Host, or the Atlas host outside dev |
+| `Mongo_User` | `user` | Database user |
+| `Mongo_Password` | `password` | Database password |
+| `Mongo_Db` | `omni_service` | Database name |
+
+Add the next file under `src/database/migrations` and export it from `migrations.ts`. Applied ids are stored in `migrations`, so a restart skips them.
 
 | Method | Path | Purpose |
 | --- | --- | --- |

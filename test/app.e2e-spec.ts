@@ -3,6 +3,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
+import { MigrationService } from './../src/database/migrations/migration.service';
+import { MongoService } from './../src/database/mongo.service';
 import { setupApp } from './../src/setup-app';
 
 function isCreatedExample(
@@ -24,7 +26,22 @@ describe('App (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(MongoService)
+      .useValue({
+        startPriority: 0,
+        shutdownPriority: 5,
+        load: () => Promise.resolve(),
+        shutdown: () => Promise.resolve(),
+      })
+      .overrideProvider(MigrationService)
+      .useValue({
+        startPriority: 1,
+        shutdownPriority: 4,
+        load: () => Promise.resolve(),
+        shutdown: () => Promise.resolve(),
+      })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     setupApp(app);

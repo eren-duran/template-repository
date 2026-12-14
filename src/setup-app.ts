@@ -14,5 +14,7 @@ export function setupApp(app: INestApplication): { port: number } {
     }),
   );
 
-  return { port: config.get<number>('PORT', 3000) };
+  return {
+    port: config.get<number>('app.port') ?? config.get<number>('PORT', 3000),
+  };
 }

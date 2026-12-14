@@ -36,5 +36,9 @@ export function validateEnv(config: Record<string, unknown>) {
     throw new Error(errors.toString());
   }
 
-  return validated;
+  return {
+    ...config,
+    NODE_ENV: validated.NODE_ENV,
+    PORT: validated.PORT,
+  };
 }
